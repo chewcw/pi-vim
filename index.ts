@@ -1362,6 +1362,10 @@ export class ModalEditor extends CustomEditor {
           this.openLineAbove();
           return;
         }
+        if (matchesKey(data, Key.ctrl("h")) || data === "\x08") {
+          this.cutCharsBeforeCursor();
+          return;
+        }
         super.handleInput(data);
         return;
       }
